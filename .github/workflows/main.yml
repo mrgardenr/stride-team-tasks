@@ -11,8 +11,17 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: gradle assembleDebug
+      - name: Find project folder
+        run: |
+          DIR=$(dirname "$(find . -name settings.gradle -not -path './.git/*' | head -1)")
+          echo "Project folder: $DIR"
+          ls -la "$DIR"
+          echo "PROJECT_DIR=$DIR" >> $GITHUB_ENV
+      - name: Build APK
+        run: |
+          cd "$PROJECT_DIR"
+          gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: STRIDE-Team-Tasks-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/app/build/outputs/apk/debug/app-debug.apk'
