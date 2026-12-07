@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">STRIDE Team Tasks</string>
+    <!-- Paste your Apps Script web app link (the one ending in /exec) here -->
+    <string name="app_url">https://script.google.com/macros/s/AKfycbxPFQE-UcuurIsfmx610-1a-SYLupbTkTok22hZI9eT_Lp4DbrRn0DZXu1YcZfhhGdYOw/exec</string>
+</resources>
